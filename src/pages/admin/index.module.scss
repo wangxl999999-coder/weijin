@@ -1,0 +1,479 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 40rpx);
+}
+
+.header {
+  padding: $spacing-lg $page-padding;
+  background: $gradient-primary;
+  color: $color-text-white;
+}
+
+.title {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-xs;
+  display: block;
+}
+
+.subtitle {
+  font-size: $font-size-sm;
+  opacity: 0.9;
+  display: block;
+}
+
+.tabs {
+  display: flex;
+  padding: 0 $page-padding;
+  background: $color-bg-page;
+  gap: $spacing-sm;
+  overflow-x: auto;
+  padding-top: $spacing-md;
+}
+
+.tab {
+  @include flex-center;
+  padding: $spacing-sm $spacing-lg;
+  background: $color-bg-card;
+  border-radius: $radius-button;
+  white-space: nowrap;
+  transition: all $transition-base;
+  flex-shrink: 0;
+  
+  &.active {
+    background: $gradient-primary;
+    color: $color-text-white;
+    box-shadow: $shadow-card;
+  }
+  
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.tabText {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.content {
+  padding: $spacing-md $page-padding;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.chartCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.chartTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  display: block;
+}
+
+.chartBars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  height: 200rpx;
+  margin-bottom: $spacing-sm;
+}
+
+.chartBar {
+  flex: 1;
+  background: $gradient-primary;
+  border-radius: $radius-sm $radius-sm 0 0;
+  min-height: 8rpx;
+  transition: height 0.5s ease;
+  position: relative;
+  
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+.chartBarValue {
+  position: absolute;
+  top: -36rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  white-space: nowrap;
+}
+
+.chartLabels {
+  display: flex;
+  justify-content: space-between;
+  gap: $spacing-sm;
+}
+
+.chartLabel {
+  flex: 1;
+  text-align: center;
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.platformBar {
+  margin-bottom: $spacing-md;
+}
+
+.platformBarHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: $spacing-xs;
+}
+
+.platformBarName {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.platformBarPercent {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+}
+
+.platformBarTrack {
+  height: 16rpx;
+  background: $color-bg-page;
+  border-radius: $radius-round;
+  overflow: hidden;
+}
+
+.platformBarFill {
+  height: 100%;
+  background: $gradient-primary;
+  border-radius: $radius-round;
+  transition: width 0.5s ease;
+}
+
+.manageCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.manageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.manageTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.addBtn {
+  @include button-reset;
+  padding: $spacing-xs $spacing-md;
+  background: $gradient-primary;
+  border-radius: $radius-button;
+  border: none;
+  height: auto;
+}
+
+.addBtnText {
+  font-size: $font-size-sm;
+  color: $color-text-white;
+}
+
+.platformItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md 0;
+  border-bottom: 1rpx solid $color-divider;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.platformInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.platformColor {
+  width: 16rpx;
+  height: 48rpx;
+  border-radius: $radius-xs;
+}
+
+.platformText {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+}
+
+.platformDesc {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-top: 4rpx;
+  display: block;
+}
+
+.switch {
+  position: relative;
+  width: 88rpx;
+  height: 48rpx;
+  background: $color-text-disabled;
+  border-radius: $radius-round;
+  transition: all 0.3s ease;
+  
+  &.active {
+    background: $color-primary;
+  }
+}
+
+.switchDot {
+  position: absolute;
+  top: 4rpx;
+  left: 4rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: $color-bg-card;
+  border-radius: $radius-round;
+  transition: all 0.3s ease;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+  
+  .active & {
+    left: 44rpx;
+  }
+}
+
+.userItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md 0;
+  border-bottom: 1rpx solid $color-divider;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  flex: 1;
+}
+
+.userAvatar {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: $radius-round;
+  background: $color-bg-tag;
+  @include flex-center;
+  font-size: 32rpx;
+  flex-shrink: 0;
+}
+
+.userDetail {
+  flex: 1;
+  min-width: 0;
+}
+
+.userName {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  display: block;
+}
+
+.userMeta {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-top: 4rpx;
+  display: block;
+}
+
+.userStats {
+  text-align: right;
+}
+
+.userStat {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  display: block;
+}
+
+.userTag {
+  display: inline-block;
+  padding: 2rpx 12rpx;
+  background: #fff7e8;
+  color: $color-warning;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+  margin-top: 4rpx;
+}
+
+.userTagAdmin {
+  background: #e8ffea;
+  color: $color-success;
+}
+
+.wordManageItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md 0;
+  border-bottom: 1rpx solid $color-divider;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.wordInfo {
+  flex: 1;
+}
+
+.wordText {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.wordMeta {
+  display: flex;
+  gap: $spacing-sm;
+  margin-top: $spacing-xs;
+}
+
+.wordLevel {
+  padding: 2rpx 12rpx;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+}
+
+.wordCategory {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.wordActions {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.actionBtn {
+  @include button-reset;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $radius-sm;
+  border: none;
+  height: auto;
+  min-height: 0;
+}
+
+.actionBtnText {
+  font-size: $font-size-xs;
+}
+
+.editBtn {
+  background: $color-bg-tag;
+  color: $color-primary;
+}
+
+.deleteBtn {
+  background: $color-sensitive-bg;
+  color: $color-sensitive;
+}
+
+.inputRow {
+  display: flex;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.input {
+  flex: 1;
+  height: $button-height-md;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  padding: 0 $spacing-md;
+  font-size: $font-size-sm;
+}
+
+.selector {
+  height: $button-height-md;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  padding: 0 $spacing-md;
+  font-size: $font-size-sm;
+  min-width: 120rpx;
+}
+
+.categoryLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+}
+
+.categoryItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-xs $spacing-sm;
+  background: $color-bg-page;
+  border-radius: $radius-sm;
+}
+
+.categoryDot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: $radius-round;
+}
+
+.categoryName {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.pieChart {
+  @include flex-center;
+  position: relative;
+  height: 300rpx;
+  margin: $spacing-lg 0;
+}
+
+.pieCenter {
+  text-align: center;
+}
+
+.pieValue {
+  font-size: 36rpx;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  display: block;
+}
+
+.pieLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}

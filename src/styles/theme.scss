@@ -1,0 +1,50 @@
+// ============================================
+// 主题配色变量（违禁词检测工具）
+// ============================================
+
+// 品牌主题色
+$color-primary: #165dff;
+$color-primary-light: #4080ff;
+$color-primary-dark: #0e42d2;
+
+// 辅助色
+$color-secondary: #722ed1;
+$color-secondary-light: #9254de;
+
+// 功能色
+$color-success: #00b42a;
+$color-warning: #ff7d00;
+$color-error: #f53f3f;
+$color-info: #165dff;
+
+// 敏感词标红
+$color-sensitive: #f53f3f;
+$color-sensitive-bg: #fff1f0;
+
+// 平台特色色
+$color-xhs: #ff2442;
+$color-xianyu: #ffaa00;
+$color-douyin: #000000;
+$color-general: #165dff;
+
+// 背景色
+$color-bg-page: #f5f6f7;
+$color-bg-card: #ffffff;
+$color-bg-hover: #f2f3f5;
+$color-bg-tag: #f0f5ff;
+
+// 文本色
+$color-text-primary: #1d2129;
+$color-text-secondary: #4e5969;
+$color-text-tertiary: #86909c;
+$color-text-disabled: #c9cdd4;
+$color-text-white: #ffffff;
+
+// 边框色
+$color-border: #e5e6eb;
+$color-divider: #f2f3f5;
+
+// 渐变
+$gradient-primary: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+$gradient-secondary: linear-gradient(135deg, $color-secondary 0%, $color-secondary-light 100%);
+$gradient-page: linear-gradient(180deg, #f0f5ff 0%, $color-bg-page 100%);

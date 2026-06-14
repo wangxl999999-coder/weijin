@@ -1,0 +1,309 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 40rpx);
+}
+
+.header {
+  padding: $spacing-xl $page-padding;
+  background: $gradient-secondary;
+  color: $color-text-white;
+  text-align: center;
+}
+
+.title {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-sm;
+  display: block;
+}
+
+.subtitle {
+  font-size: $font-size-sm;
+  opacity: 0.9;
+  display: block;
+}
+
+.quotaInfo {
+  margin: 0 $page-padding;
+  margin-top: -40rpx;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  text-align: center;
+}
+
+.quotaValue {
+  font-size: 72rpx;
+  font-weight: $font-weight-bold;
+  color: $color-secondary;
+  line-height: 1.2;
+  display: block;
+}
+
+.quotaLabel {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  margin-top: $spacing-xs;
+  display: block;
+}
+
+.packages {
+  padding: $spacing-lg $page-padding;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-md;
+  display: block;
+}
+
+.packageList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.packageItem {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  border: 2rpx solid $color-border;
+  transition: all 0.3s ease;
+  box-shadow: $shadow-card;
+  
+  &.selected {
+    border-color: $color-secondary;
+    background: linear-gradient(135deg, rgba(114, 46, 209, 0.05) 0%, rgba(146, 84, 222, 0.05) 100%);
+  }
+  
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.packageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-sm;
+}
+
+.packageName {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.packageTag {
+  padding: 4rpx 16rpx;
+  background: $gradient-secondary;
+  color: $color-text-white;
+  border-radius: $radius-sm;
+  font-size: $font-size-xs;
+}
+
+.packagePrice {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-xs;
+  margin-bottom: $spacing-xs;
+}
+
+.priceValue {
+  font-size: 48rpx;
+  font-weight: $font-weight-bold;
+  color: $color-secondary;
+}
+
+.priceUnit {
+  font-size: $font-size-md;
+  color: $color-secondary;
+}
+
+.priceOriginal {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  text-decoration: line-through;
+}
+
+.packageDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: 1.5;
+}
+
+.radio {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: $radius-round;
+  border: 3rpx solid $color-border;
+  @include flex-center;
+  transition: all 0.2s ease;
+  
+  .selected & {
+    border-color: $color-secondary;
+  }
+}
+
+.radioInner {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: $radius-round;
+  background: $color-secondary;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.2s ease;
+  
+  .selected & {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.payMethods {
+  padding: 0 $page-padding $spacing-lg;
+}
+
+.methodItem {
+  display: flex;
+  align-items: center;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-sm;
+  border: 2rpx solid $color-border;
+  box-shadow: $shadow-card;
+  transition: all 0.2s ease;
+  
+  &.selected {
+    border-color: $color-secondary;
+  }
+}
+
+.methodIcon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: $radius-md;
+  @include flex-center;
+  font-size: 36rpx;
+  margin-right: $spacing-md;
+}
+
+.methodInfo {
+  flex: 1;
+}
+
+.methodName {
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.methodDesc {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-top: 4rpx;
+}
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: $spacing-md $page-padding;
+  padding-bottom: calc(env(safe-area-inset-bottom) + $spacing-md);
+  background: $color-bg-card;
+  border-top: 1rpx solid $color-divider;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.footerContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.totalLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.totalPrice {
+  font-size: 36rpx;
+  font-weight: $font-weight-bold;
+  color: $color-secondary;
+  margin-top: 4rpx;
+  display: block;
+}
+
+.payBtn {
+  @include button-reset;
+  width: 300rpx;
+  height: $button-height-lg;
+  background: $gradient-secondary;
+  border-radius: $radius-button;
+  border: none;
+  
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+  
+  &.disabled {
+    background: $color-text-disabled;
+  }
+}
+
+.payBtnText {
+  font-size: $font-size-md;
+  color: $color-text-white;
+  font-weight: $font-weight-semibold;
+}
+
+.history {
+  padding: 0 $page-padding $spacing-xl;
+}
+
+.historyItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  margin-bottom: $spacing-sm;
+  box-shadow: $shadow-card;
+}
+
+.historyInfo {
+  flex: 1;
+}
+
+.historyTitle {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+}
+
+.historyTime {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-top: 4rpx;
+}
+
+.historyAmount {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-warning;
+}
+
+.historyStatus {
+  font-size: $font-size-xs;
+  color: $color-success;
+  margin-top: 4rpx;
+  text-align: right;
+}

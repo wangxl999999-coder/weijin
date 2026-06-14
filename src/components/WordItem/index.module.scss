@@ -1,0 +1,76 @@
+@use '@/styles/variables.scss' as *;
+
+.wordItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md 0;
+  border-bottom: 1rpx solid $color-divider;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.wordContent {
+  flex: 1;
+  margin-right: $spacing-md;
+}
+
+.wordHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-xs;
+}
+
+.wordText {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.wordTags {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.tag {
+  padding: 4rpx 12rpx;
+  border-radius: $radius-xs;
+  font-size: $font-size-xs;
+  white-space: nowrap;
+}
+
+.levelTag {
+  font-weight: $font-weight-medium;
+}
+
+.categoryTag {
+  background: $color-bg-tag;
+  color: $color-primary;
+}
+
+.wordDesc {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  line-height: 1.4;
+}
+
+.deleteBtn {
+  @include flex-center;
+  padding: $spacing-sm $spacing-md;
+  background: $color-sensitive-bg;
+  border-radius: $radius-sm;
+  transition: all $transition-fast;
+  
+  &:active {
+    opacity: 0.8;
+    transform: scale(0.95);
+  }
+}
+
+.deleteText {
+  font-size: $font-size-sm;
+  color: $color-sensitive;
+}

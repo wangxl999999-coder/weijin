@@ -1,0 +1,50 @@
+@use '@/styles/variables.scss' as *;
+
+.tabsContainer {
+  @include scroll-x-container;
+  margin-bottom: $spacing-md;
+}
+
+.tabs {
+  display: inline-flex;
+  padding: $spacing-sm 0;
+  gap: $spacing-sm;
+}
+
+.tabItem {
+  @include scroll-x-item(auto);
+  @include flex-center;
+  position: relative;
+  padding: $spacing-sm $spacing-lg;
+  background: $color-bg-card;
+  border-radius: $radius-button;
+  border: 2rpx solid transparent;
+  transition: all $transition-base;
+  min-width: 140rpx;
+  
+  &:active {
+    opacity: 0.85;
+    transform: scale(0.97);
+  }
+}
+
+.active {
+  background: $color-bg-tag;
+  font-weight: $font-weight-semibold;
+  box-shadow: $shadow-card;
+}
+
+.tabText {
+  font-size: $font-size-md;
+  white-space: nowrap;
+}
+
+.activeIndicator {
+  position: absolute;
+  bottom: 8rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 6rpx;
+  border-radius: $radius-round;
+}

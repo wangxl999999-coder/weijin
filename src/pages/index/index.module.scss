@@ -1,0 +1,315 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 40rpx);
+}
+
+.header {
+  padding: $spacing-lg $page-padding $spacing-md;
+  background: $gradient-primary;
+  color: $color-text-white;
+}
+
+.title {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  margin-bottom: $spacing-sm;
+  display: block;
+}
+
+.subtitle {
+  font-size: $font-size-sm;
+  opacity: 0.9;
+  display: block;
+}
+
+.quotaBar {
+  margin: 0 $page-padding $spacing-md;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-md $spacing-lg;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: $shadow-card;
+}
+
+.quotaInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.quotaIcon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: $radius-md;
+  background: $color-bg-tag;
+  @include flex-center;
+  font-size: 28rpx;
+}
+
+.quotaText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  
+  .count {
+    color: $color-primary;
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-md;
+  }
+}
+
+.payBtn {
+  @include button-reset;
+  padding: $spacing-sm $spacing-md;
+  background: $gradient-secondary;
+  border-radius: $radius-button;
+  border: none;
+  height: auto;
+  min-height: 56rpx;
+  
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.97);
+  }
+}
+
+.payBtnText {
+  font-size: $font-size-sm;
+  color: $color-text-white;
+  font-weight: $font-weight-medium;
+}
+
+.inputCard {
+  margin: 0 $page-padding $spacing-md;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.inputHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.inputTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.charCount {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 320rpx;
+  font-size: $font-size-md;
+  line-height: 1.8;
+  color: $color-text-primary;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  box-sizing: border-box;
+}
+
+.tip {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-top: $spacing-sm;
+  line-height: 1.5;
+}
+
+.buttonBar {
+  display: flex;
+  gap: $spacing-md;
+  padding: 0 $page-padding $spacing-md;
+}
+
+.btnPrimary {
+  @include button-reset;
+  flex: 1.5;
+  height: $button-height-lg;
+  background: $gradient-primary;
+  border-radius: $radius-button;
+  border: none;
+  transition: all $transition-base;
+  
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+  
+  &.disabled {
+    background: $color-text-disabled;
+  }
+}
+
+.btnPrimaryText {
+  font-size: $font-size-md;
+  color: $color-text-white;
+  font-weight: $font-weight-semibold;
+}
+
+.btnSecondary {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-lg;
+  background: $color-bg-card;
+  border: 2rpx solid $color-border;
+  border-radius: $radius-button;
+  transition: all $transition-base;
+  
+  &:active {
+    opacity: 0.85;
+    transform: scale(0.98);
+    background: $color-bg-hover;
+  }
+}
+
+.btnSecondaryText {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+  font-weight: $font-weight-medium;
+}
+
+.resultSection {
+  padding: 0 $page-padding;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.payModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  @include flex-center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.payCard {
+  width: 600rpx;
+  background: $color-bg-card;
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  margin: 0 $page-padding;
+  animation: scaleIn 0.2s ease;
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.payModalTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  text-align: center;
+  margin-bottom: $spacing-md;
+  display: block;
+}
+
+.payModalDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  text-align: center;
+  margin-bottom: $spacing-xl;
+  line-height: 1.6;
+  display: block;
+}
+
+.priceBox {
+  text-align: center;
+  padding: $spacing-lg 0;
+  background: $color-bg-page;
+  border-radius: $radius-lg;
+  margin-bottom: $spacing-xl;
+}
+
+.priceLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  display: block;
+  margin-bottom: $spacing-sm;
+}
+
+.priceValue {
+  font-size: 56rpx;
+  font-weight: $font-weight-bold;
+  color: $color-secondary;
+  
+  .yuan {
+    font-size: $font-size-lg;
+    margin-right: 4rpx;
+  }
+}
+
+.payButtons {
+  display: flex;
+  gap: $spacing-md;
+}
+
+.payCancelBtn {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-lg;
+  background: $color-bg-page;
+  border-radius: $radius-button;
+  border: none;
+  
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.payCancelText {
+  font-size: $font-size-md;
+  color: $color-text-secondary;
+}
+
+.payConfirmBtn {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-lg;
+  background: $gradient-secondary;
+  border-radius: $radius-button;
+  border: none;
+  
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.payConfirmText {
+  font-size: $font-size-md;
+  color: $color-text-white;
+  font-weight: $font-weight-semibold;
+}
