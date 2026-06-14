@@ -67,6 +67,7 @@ export interface UserDailyQuota {
   date: string;
   usedCount: number;
   freeLimit: number;
+  paidCount: number;
 }
 
 export interface PaymentRecord {

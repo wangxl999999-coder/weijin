@@ -183,5 +183,6 @@ export const mockStatistics: StatisticsData = {
 export const mockDailyQuota = {
   date: getTodayStr(),
   usedCount: 1,
-  freeLimit: 3
+  freeLimit: 3,
+  paidCount: 0
 };

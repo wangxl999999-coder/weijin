@@ -31,12 +31,15 @@ const DetectPage: React.FC = () => {
     checkDailyQuota, 
     incrementUsage, 
     addPayment,
-    addDetectRecord 
+    addDetectRecord,
+    getRemainingCount,
+    isUnlimited
   } = useUserStore();
   
   const { platformConfigs, initWordBank } = useWordBankStore();
   const [showPayModal, setShowPayModal] = useState(false);
   const [isInitialized, setIsInitialized] = useState(false);
+  const [remainingCount, setRemainingCount] = useState(0);
 
   useEffect(() => {
     initUser();
@@ -44,6 +47,12 @@ const DetectPage: React.FC = () => {
     setIsInitialized(true);
     console.log('[DetectPage] Initialized');
   }, []);
+
+  useEffect(() => {
+    if (isInitialized) {
+      setRemainingCount(getRemainingCount());
+    }
+  }, [isInitialized, getRemainingCount, dailyQuota]);
 
   const handlePlatformChange = (platform: PlatformType) => {
     setPlatform(platform);
@@ -64,7 +73,7 @@ const DetectPage: React.FC = () => {
     }
 
     const hasQuota = checkDailyQuota();
-    console.log('[DetectPage] Has quota:', hasQuota, 'Used:', dailyQuota.usedCount, '/', dailyQuota.freeLimit);
+    console.log('[DetectPage] Has quota:', hasQuota, 'Used:', dailyQuota.usedCount, '/', dailyQuota.freeLimit, 'Paid:', dailyQuota.paidCount);
 
     if (!hasQuota) {
       setShowPayModal(true);
@@ -78,26 +87,30 @@ const DetectPage: React.FC = () => {
     const result = startDetect();
     
     if (result.success) {
-      incrementUsage();
+      const usageResult = incrementUsage();
       
       addDetectRecord({
         platform: currentPlatform,
         textLength: inputText.length,
         sensitiveCount: detectResults.length,
         sensitiveWords: detectResults.map(r => r.word),
-        isPaid: !checkDailyQuota()
+        isPaid: usageResult.isPaid
       });
 
+      setRemainingCount(getRemainingCount());
       console.log('[DetectPage] Detection completed. Found', detectResults.length, 'sensitive words.');
     }
   };
 
   const handlePay = async () => {
     setShowPayModal(false);
-    const success = await addPayment(0.1);
+    const success = await addPayment(0.1, 1);
     if (success) {
-      Taro.showToast({ title: '支付成功，可继续检测', icon: 'success' });
-      setTimeout(() => doDetect(), 500);
+      setTimeout(() => {
+        setRemainingCount(getRemainingCount());
+        Taro.showToast({ title: '支付成功，可继续检测', icon: 'success' });
+        setTimeout(() => doDetect(), 500);
+      }, 500);
     }
   };
 
@@ -109,7 +122,6 @@ const DetectPage: React.FC = () => {
     Taro.navigateTo({ url: '/pages/payment/index' });
   };
 
-  const remainingCount = Math.max(0, dailyQuota.freeLimit - dailyQuota.usedCount);
   const isDisabled = !inputText || inputText.trim().length === 0 || isDetecting;
 
   if (!isInitialized) {
@@ -143,9 +155,15 @@ const DetectPage: React.FC = () => {
             <Text>🎯</Text>
           </View>
           <Text className={styles.quotaText}>
-            今日剩余免费次数：
-            <Text className={styles.count}>{remainingCount}</Text>
-            <Text>/{dailyQuota.freeLimit}</Text>
+            今日可用次数：
+            <Text className={styles.count}>
+              {isUnlimited ? '∞' : remainingCount}
+            </Text>
+            {!isUnlimited && (
+              <Text>
+                （免费{dailyQuota.freeLimit}+付费{dailyQuota.paidCount}）
+              </Text>
+            )}
           </Text>
         </View>
         <Button className={styles.payBtn} onClick={goToPayment}>

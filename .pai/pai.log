@@ -1,3 +1,11 @@
-[18:17:57.422] Server listening on port 64060, PID 29800
-[18:17:57.477] readProjectFiles, Found 49 files to read.
-[18:17:57.601] Starting PAI Cloud Dev...
+[23:37:15.370] Try reusing port from lock file: 64060
+[23:37:15.447] Server listening on port 64060, PID 57208
+[23:37:15.517] readProjectFiles, Found 52 files to read.
+[23:37:15.812] Starting PAI Cloud Dev...
+[23:37:17.106] [PAI SDK] createCloudSession response: {
+  "code": 0,
+  "msg": "success",
+  "sandboxId": "vefaas-f0vkicge-pyw70jixna-d8nclao29l4ha50mm4tg-sandbox",
+  "endpoint": "https://sd62opo6oqou1ckhsuo00.apigateway-cn-beijing.volceapi.com"
+}
+[23:37:17.438] [PAI SDK] cloudServer.start called, appId: pai-preview-trae-e89c1eef

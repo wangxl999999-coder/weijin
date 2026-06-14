@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, Button, ScrollView } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import Taro, { useDidShow } from '@tarojs/taro';
 import styles from './index.module.scss';
 import { PlatformType, DetectRecord } from '../../types';
 import { useUserStore } from '../../store/useUserStore';
@@ -52,18 +52,41 @@ const MinePage: React.FC = () => {
     dailyQuota,
     detectRecords,
     paymentRecords,
-    initUser
+    initUser,
+    getRemainingCount,
+    isUnlimited,
+    unlimitedExpireAt
   } = useUserStore();
 
   const { initWordBank } = useWordBankStore();
   const [isInitialized, setIsInitialized] = useState(false);
   const [activeTab, setActiveTab] = useState<'records' | 'payments'>('records');
+  const [remainingCount, setRemainingCount] = useState(0);
+
+  const loadData = () => {
+    initUser();
+    initWordBank();
+    if (isInitialized) {
+      setRemainingCount(getRemainingCount());
+    }
+  };
 
   useEffect(() => {
     initUser();
     initWordBank();
     setIsInitialized(true);
   }, []);
+
+  useEffect(() => {
+    if (isInitialized) {
+      setRemainingCount(getRemainingCount());
+    }
+  }, [isInitialized, getRemainingCount, dailyQuota]);
+
+  useDidShow(() => {
+    console.log('[MinePage] useDidShow - refreshing data');
+    loadData();
+  });
 
   const goToPayment = () => {
     Taro.navigateTo({ url: '/pages/payment/index' });
@@ -81,8 +104,10 @@ const MinePage: React.FC = () => {
   const userRecords = detectRecords.filter(r => r.userId === user?.id).slice(0, 10);
   const userPayments = paymentRecords.filter(p => p.userId === user?.id).slice(0, 10);
 
-  const remainingCount = Math.max(0, dailyQuota.freeLimit - dailyQuota.usedCount);
-  const usagePercent = Math.min(100, (dailyQuota.usedCount / dailyQuota.freeLimit) * 100);
+  const totalLimit = dailyQuota.freeLimit + dailyQuota.paidCount;
+  const usagePercent = isUnlimited
+    ? 0
+    : Math.min(100, totalLimit > 0 ? (dailyQuota.usedCount / totalLimit) * 100 : 0);
 
   if (!isInitialized || !user) {
     return (
@@ -109,6 +134,13 @@ const MinePage: React.FC = () => {
                 <Text>管理员</Text>
               </View>
             )}
+            {isUnlimited && (
+              <View style={[styles.adminTag, { marginTop: 4, background: '#f0f5ff', color: '#722ed1' }]}>
+                <Text>
+                  🎫 无限会员（{unlimitedExpireAt ? formatDate(unlimitedExpireAt, 'YYYY-MM-DD') : ''} 到期）
+                </Text>
+              </View>
+            )}
           </View>
         </View>
 
@@ -122,26 +154,47 @@ const MinePage: React.FC = () => {
             <Text className={styles.statLabel}>累计消费</Text>
           </View>
           <View className={styles.statCol}>
-            <Text className={styles.statValue}>{remainingCount}</Text>
-            <Text className={styles.statLabel}>今日剩余</Text>
+            <Text className={styles.statValue}>
+              {isUnlimited ? '∞' : remainingCount}
+            </Text>
+            <Text className={styles.statLabel}>今日可用</Text>
           </View>
         </View>
       </View>
 
       <View className={styles.quotaSection}>
         <Text className={styles.quotaTitle}>今日检测配额</Text>
-        <View className={styles.quotaProgress}>
-          <View
-            className={styles.quotaBar}
-            style={{ width: `${usagePercent}%` }}
-          />
-        </View>
-        <View className={styles.quotaText}>
-          <Text>已使用 {dailyQuota.usedCount} / {dailyQuota.freeLimit} 次</Text>
-          <Text>剩余 {remainingCount} 次</Text>
-        </View>
+        {!isUnlimited ? (
+          <>
+            <View className={styles.quotaProgress}>
+              <View
+                className={styles.quotaBar}
+                style={{ width: `${usagePercent}%` }}
+              />
+            </View>
+            <View className={styles.quotaText}>
+              <Text>
+                已使用 {dailyQuota.usedCount} / {totalLimit} 次
+                {dailyQuota.paidCount > 0 && (
+                  <Text style={{ color: '#722ed1', fontSize: 20 }}>
+                    （免费{dailyQuota.freeLimit}+付费{dailyQuota.paidCount}）
+                  </Text>
+                )}
+              </Text>
+              <Text>剩余 {remainingCount} 次</Text>
+            </View>
+          </>
+        ) : (
+          <View style={{ padding: 16, background: '#f9f0ff', borderRadius: 12, marginBottom: 16 }}>
+            <Text style={{ fontSize: 26, color: '#722ed1', fontWeight: 500 }}>
+              🎉 无限畅享中，每日不限次检测！
+            </Text>
+          </View>
+        )}
         <Button className={styles.payBtn} onClick={goToPayment}>
-          <Text className={styles.payBtnText}>购买检测次数</Text>
+          <Text className={styles.payBtnText}>
+            {isUnlimited ? '续费/升级套餐' : '购买检测次数'}
+          </Text>
         </Button>
       </View>
 

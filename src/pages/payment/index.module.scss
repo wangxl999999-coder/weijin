@@ -9,7 +9,33 @@
   padding: $spacing-xl $page-padding;
   background: $gradient-secondary;
   color: $color-text-white;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
   text-align: center;
+}
+
+.backBtn {
+  width: 56rpx;
+  height: 56rpx;
+  @include flex-center;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: $radius-round;
+  transition: all $transition-base;
+  
+  &:active {
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(0.92);
+  }
+}
+
+.backIcon {
+  font-size: 36rpx;
+  color: $color-text-white;
+  font-weight: $font-weight-bold;
 }
 
 .title {
@@ -46,6 +72,13 @@
 .quotaLabel {
   font-size: $font-size-md;
   color: $color-text-secondary;
+  margin-top: $spacing-xs;
+  display: block;
+}
+
+.quotaHint {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
   margin-top: $spacing-xs;
   display: block;
 }

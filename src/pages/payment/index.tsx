@@ -80,18 +80,34 @@ const payMethods: PayMethod[] = [
 ];
 
 const PaymentPage: React.FC = () => {
-  const { user, paymentRecords, addPayment, initUser } = useUserStore();
+  const { user, paymentRecords, addPayment, initUser, getRemainingCount, isUnlimited } = useUserStore();
   const [selectedPackage, setSelectedPackage] = useState<string>('p1');
   const [selectedMethod, setSelectedMethod] = useState<string>('wechat');
   const [isPaying, setIsPaying] = useState(false);
   const [isInitialized, setIsInitialized] = useState(false);
+  const [remainingCount, setRemainingCount] = useState(0);
 
   useEffect(() => {
     initUser();
     setIsInitialized(true);
   }, []);
 
+  useEffect(() => {
+    if (isInitialized) {
+      setRemainingCount(getRemainingCount());
+    }
+  }, [isInitialized, getRemainingCount]);
+
   const currentPackage = packages.find(p => p.id === selectedPackage) || packages[0];
+
+  const handleBack = () => {
+    const pages = Taro.getCurrentPages();
+    if (pages.length > 1) {
+      Taro.navigateBack();
+    } else {
+      Taro.switchTab({ url: '/pages/index/index' });
+    }
+  };
 
   const handlePay = async () => {
     if (isPaying || !currentPackage) return;
@@ -99,13 +115,22 @@ const PaymentPage: React.FC = () => {
     setIsPaying(true);
     
     try {
-      const success = await addPayment(currentPackage.price);
+      const success = await addPayment(currentPackage.price, currentPackage.count);
       if (success) {
-        Taro.showToast({
-          title: '支付成功',
-          icon: 'success',
-          duration: 2000
-        });
+        setRemainingCount(getRemainingCount());
+        
+        setTimeout(() => {
+          if (currentPackage.id === 'p1') {
+            const pages = Taro.getCurrentPages();
+            if (pages.length > 1) {
+              Taro.navigateBack();
+            } else {
+              Taro.switchTab({ url: '/pages/index/index' });
+            }
+          } else {
+            Taro.switchTab({ url: '/pages/mine/index' });
+          }
+        }, 1500);
       }
     } catch (error) {
       console.error('[Payment] Pay error:', error);
@@ -133,13 +158,30 @@ const PaymentPage: React.FC = () => {
   return (
     <View className={styles.page}>
       <View className={styles.header}>
-        <Text className={styles.title}>购买检测次数</Text>
-        <Text className={styles.subtitle}>超出免费次数后，每次检测仅需0.1元</Text>
+        <View className={styles.headerRow}>
+          <View className={styles.backBtn} onClick={handleBack}>
+            <Text className={styles.backIcon}>←</Text>
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text className={styles.title}>购买检测次数</Text>
+            <Text className={styles.subtitle}>超出免费次数后，每次检测仅需0.1元</Text>
+          </View>
+          <View style={{ width: 56 }} />
+        </View>
       </View>
 
       <View className={styles.quotaInfo}>
-        <Text className={styles.quotaValue}>3</Text>
-        <Text className={styles.quotaLabel}>今日剩余免费次数</Text>
+        <Text className={styles.quotaValue}>
+          {isUnlimited ? '∞' : remainingCount}
+        </Text>
+        <Text className={styles.quotaLabel}>
+          {isUnlimited ? '无限使用中' : '今日可检测次数'}
+        </Text>
+        {!isUnlimited && (
+          <Text className={styles.quotaHint}>
+            （其中免费次数 + 付费购买次数）
+          </Text>
+        )}
       </View>
 
       <ScrollView scrollY>
